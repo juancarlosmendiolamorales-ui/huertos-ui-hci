@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huertos UI — Asistente por Voz y Accesibilidad</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-voz">
+  <!-- FRANJA 1: TÍTULO GRANDE + NOTIFICACIÓN -->
+  <header class="strip-header">
+    <div class="brand-block">
+      <div class="brand-logo" aria-hidden="true">🌱</div>
+      <div>
+        <div class="brand-title">Huertos UI</div>
+        <div class="brand-sub">Gestión inteligente y accesible de huertos urbanos</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="quick-a11y" role="region" aria-label="Accesibilidad rápida">
+        <button id="btn-a11y-text" class="a11y-mini-btn" aria-pressed="false" onclick="toggleLargeText(this)">Aa+</button>
+        <button id="btn-a11y-contrast" class="a11y-mini-btn" aria-pressed="false" onclick="toggleHighContrast(this)">Contraste</button>
+      </div>
+      <button class="notification-pill" onclick="openNotificationDetail()" aria-label="Notificación: Huerto 001 tarea finalizada">
+        <span class="notif-dot" aria-hidden="true"></span>
+        <span>Huerto 001: tarea finalizada</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FRANJA 2: BARRA DE UBICACIÓN (BREADCRUMB) -->
+  <div class="strip-breadcrumb" aria-label="Ubicación actual">
+    <span id="breadcrumb-text">Inicio > Asistente IA / Voz > Control Accesible</span>
+    <span class="segment-tag">Segmento 2: Voz y Accesibilidad</span>
+  </div>
+
+  <!-- FRANJA 3: MENÚ PRINCIPAL (NAVEGACIÓN ENTRE LAS 3 INTERFACES + AYUDA Y CONTÁCTENOS) -->
+  <nav class="strip-menu" aria-label="Menú principal">
+    <div class="menu-links">
+      <a href="index.html" class="menu-item ">1. Guías (Tiempo Reducido)</a>
+      <a href="voz.html" class="menu-item active">2. Asistente IA / Voz</a>
+      <a href="guiado.html" class="menu-item ">3. Paso a Paso</a>
+    </div>
+    <div class="menu-links">
+      <button class="menu-item" onclick="openModal('modal-ayuda')">Ayuda</button>
+      <button class="menu-item" onclick="openModal('modal-contacto')">Contáctenos</button>
+    </div>
+  </nav>
+
+  <!-- FRANJA 4: BACK (SOBRE BARRA LATERAL) + BÚSQUEDA CON MICRÓFONO -->
+  <div class="strip-toolbar">
+    <div class="toolbar-back-cell">
+      <button class="btn-back" onclick="goBackAction()">← Back</button>
+    </div>
+    <div class="toolbar-search-cell">
+      <div class="search-wrapper">
+        <input id="search-input" class="search-input" type="search" placeholder="Buscar plantas, huerta, cosechas..." onkeydown="handleSearchKey(event)" aria-label="Buscar plantas o cultivos" />
+        <button class="mic-inline-btn" onclick="activateVoiceSearch()" aria-label="Hablar con el micrófono">(🎤) Hablar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- BARRA LATERAL IZQUIERDA: FILTROS DE ACCESIBILIDAD -->
+    <aside class="sidebar" aria-label="Filtros de accesibilidad">
+      <div class="sidebar-title">Filtros de Accesibilidad</div>
+      <button class="filter-btn" onclick="toggleLargeText(document.getElementById('btn-a11y-text'))">
+        <span>🔍 Letra Grande (Aa+)</span><span>ON/OFF</span>
+      </button>
+      <button class="filter-btn" onclick="toggleHighContrast(document.getElementById('btn-a11y-contrast'))">
+        <span>◐ Alto Contraste</span><span>ON/OFF</span>
+      </button>
+      <button class="filter-btn active" onclick="selectPlantFilter('albahaca', this)">
+        <span>🌿 Plantas Fácil Alcance</span><span>›</span>
+      </button>
+      <button class="filter-btn" onclick="selectPlantFilter('lechuga', this)">
+        <span>🥬 Cosecha sin Esfuerzo</span><span>›</span>
+      </button>
+      <button class="filter-btn" onclick="window.speechSynthesis && window.speechSynthesis.cancel(); showToast('Audio detenido')">
+        <span>🔇 Detener Audio</span><span>■</span>
+      </button>
+    </aside>
+
+    <!-- ÁREA CENTRAL: ÉNFASIS EN VOZ + BOTONES GRANDES + INFO E IMAGEN -->
+    <main class="main-content">
+      <section class="voice-hero" aria-label="Control principal por voz">
+        <div>
+          <h2 style="font-size:1.35rem; margin-bottom:0.25rem;">Modo Manos Libres Activado</h2>
+          <p style="color:#E8F3EC;">Pulsa el botón grande para dar órdenes habladas mientras cuidas tu huerto.</p>
+        </div>
+        <button class="big-voice-btn" onclick="activateVoiceSearch()">
+          🎤 Hablar Comando de Voz
+        </button>
+      </section>
+
+      <section class="content-grid">
+        <div class="info-column">
+          <article class="info-card">
+            <span id="info-badge" class="info-badge">Accesible · Guías por Audio</span>
+            <h1 id="info-title">Albahaca Aromática — Cuidado Manos Libres</h1>
+            <p id="info-body">Esta vista amplía todos los botones y permite escuchar cada indicación sin mirar la pantalla. Mantén tu albahaca a la altura de la cintura en macetas elevadas para regar y podar con total comodidad.</p>
+            <ul id="info-bullets" class="info-bullets">
+              <li>Botones táctiles amplios (mínimo 62 px) para evitar errores.</li>
+              <li>Lectura por voz clara y pausada bajo demanda.</li>
+              <li>Compatible con alto contraste y texto ampliado.</li>
+            </ul>
+            <div id="summary-box" class="summary-box">
+              Resumen accesible: Maceta elevada, sol suave 3 horas y riego moderado cada mañana.
+            </div>
+          </article>
+
+          <!-- DOS BOTONES GRANDES UNO ABAJO DEL OTRO -->
+          <div class="stacked-actions">
+            <button class="btn-action-white" onclick="toggleSummaryMode(this)">
+              📄 Activar / Ocultar Resumen
+            </button>
+            <button class="btn-action-white active-mode" onclick="readCurrentInfo()">
+              🔊 Escuchar Dictado por Voz
+            </button>
+          </div>
+        </div>
+
+        <figure class="plant-card">
+          <img id="plant-image" src="img/albahaca.svg" alt="Albahaca aromática accesible" />
+          <figcaption id="plant-caption" class="plant-caption">Albahaca · Cultivo accesible en maceta</figcaption>
+        </figure>
+      </section>
+    </main>
+  </div>
+
+  <!-- CHATBOT FLOTANTE (ESQUINA INFERIOR DERECHA) -->
+  <button class="chatbot-fab" onclick="toggleChatbot()" aria-label="Abrir Chatbot de Huertos IA">
+    💬 Chatbot IA
+  </button>
+
+  <aside id="chatbot-window" class="chatbot-window" aria-label="Asistente Chatbot Huertos UI">
+    <div class="chatbot-header">
+      <span>Asistente Huertos IA</span>
+      <button class="chatbot-close" onclick="toggleChatbot()" aria-label="Cerrar chatbot">✕</button>
+    </div>
+    <div class="chatbot-body">
+      <div class="chat-bubble">
+        <strong>Sugerencia IA para Huerto 001:</strong><br/>
+        Se recomienda adelantar el riego de mañana a las 07:00 AM porque se pronostica mayor calor.
+        <div id="chat-ai-why" class="ai-why-panel">
+          <strong>¿Por qué?</strong> La temperatura subirá 4°C respecto a ayer y el sensor de Huerto 001 indica humedad media en el sustrato.
+        </div>
+        <div class="chat-ai-controls">
+          <button class="chat-mini-btn outline" onclick="toggleAiWhy()">¿Por qué?</button>
+          <button class="chat-mini-btn" onclick="handleAiChoice('accept')">Aceptar</button>
+          <button class="chat-mini-btn outline" onclick="handleAiChoice('modify')">Modificar</button>
+          <button class="chat-mini-btn outline" onclick="handleAiChoice('reject')">Descartar</button>
+        </div>
+        <p id="chat-ai-status" style="margin-top:0.5rem; font-size:0.78rem; font-weight:700; color:#1E4D3B;">Esperando tu confirmación.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL AYUDA -->
+  <div id="modal-ayuda" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ayuda-title">
+    <div class="modal-card">
+      <h2 id="ayuda-title">Centro de Ayuda · Huertos UI</h2>
+      <p style="margin-bottom:0.8rem;">Puedes alternar entre las 3 vistas desde el menú superior: <strong>Guías rápidas</strong>, <strong>Asistente por Voz</strong> y <strong>Paso a Paso</strong>. En todas las vistas dispones de <em>Modo Resumen</em>, <em>Dictado por Voz</em> y <em>Chatbot IA</em>.</p>
+      <button class="btn-action-white" onclick="closeModal('modal-ayuda')">Entendido, cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL CONTÁCTENOS -->
+  <div id="modal-contacto" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contacto-title">
+    <div class="modal-card">
+      <h2 id="contacto-title">Contáctenos · Huertos UI</h2>
+      <p style="margin-bottom:0.5rem;">¿Tienes dudas sobre tu huerto urbano o accesibilidad?</p>
+      <p style="margin-bottom:1rem;"><strong>Correo:</strong> soporte@huertosui.org<br/><strong>Horario:</strong> Lunes a Sábado, 8:00 AM – 6:00 PM</p>
+      <button class="btn-action-white" onclick="closeModal('modal-contacto')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="system-toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
